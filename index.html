@@ -207,73 +207,70 @@
 
 <script>
 "use strict";
-const KEY="gymy_prog_v2";
+const KEY="gymy_prog_v3";
 const DAYS=["J1","J2","J3","J4","J5","J6","J7","J8","J9"];
 const TRAIN=new Set(["J1","J2","J4","J5","J7","J8"]);
 
 const PROGRAM=[
- {n:"1",day:"J1",tag:"Séance 1 · J1",title:"PUSH",acc:"#FF5A36",
-  sub:"Haut de pecs · Deltoïde latéral · Triceps",series:"17 séries",dur:"≈ 1h25",
+ {n:"1",day:"J1",tag:"Séance 1 · J1",title:"FORCE HAUT",acc:"#FF5A36",
+  sub:"Pecs · Dos · Biceps · Delt. postérieur",series:"18 séries",dur:"≈ 1h30",
   exos:[
-   {id:"s1e1",name:"Développé incliné machine",cue:"Plus de stabilité — descente profonde, étirement complet",sets:"4",reps:"8",w:""},
-   {id:"s1e2",name:"Développé couché barre",cue:"Ton exo plaisir — trajectoire propre",sets:"3",reps:"6",w:"82,5 kg"},
-   {id:"s1e3",name:"Écarté poulie bas → haut",cue:"Pause 1 s bras ouverts — suit les fibres claviculaires",sets:"3",reps:"10",w:"10 kg"},
-   {id:"s1e4",name:"Élévations latérales poulie cross-body",cue:"Câble derrière le corps, tension max en étirement",sets:"4",reps:"12",w:""},
-   {id:"s1e5",name:"Extension triceps unilatérale poulie",cue:"Coude fixe, extension complète",sets:"3",reps:"10",w:"≈ 11,25 kg"},
+   {id:"v3s1e1",name:"Développé couché",cue:"Série lourde · ~2 reps en réserve · 3 min de repos",sets:"3",reps:"5",w:"75 kg"},
+   {id:"v3s1e2",name:"Chin-up lesté — supination",cue:"Série lourde · bras tendus en bas · 3 min de repos",sets:"3",reps:"5",w:"+30 kg"},
+   {id:"v3s1e3",name:"Développé incliné machine",cue:"Descente profonde, étirement complet",sets:"3",reps:"8",w:""},
+   {id:"v3s1e4",name:"Rowing machine coudes ouverts",cue:"Coudes à ~45°, laisse l'omoplate s'étirer devant",sets:"3",reps:"10",w:""},
+   {id:"v3s1e5",name:"Curl pupitre",cue:"Descente complète, sans reposer en bas",sets:"3",reps:"10",w:"32,5 kg"},
+   {id:"v3s1e6",name:"Oiseau poulie",cue:"Plan transverse, coude presque tendu",sets:"3",reps:"15",w:"≈ 5 kg"},
   ]},
- {n:"2",day:"J2",tag:"Séance 2 · J2",title:"PULL",acc:"#4D9FFF",
-  sub:"Grand dorsal · Haut du dos · Biceps · Delt. postérieur",series:"18 séries",dur:"≈ 1h30",
+ {n:"2",day:"J2",tag:"Séance 2 · J2",title:"JAMBES FORCE",acc:"#34D399",
+  sub:"Quadriceps · Ischios · Deltoïdes · Abdos",series:"19 séries",dur:"≈ 1h30",
   exos:[
-   {id:"s2e1",name:"Chin-up lesté — prise supination",cue:"Bras tendus en bas à chaque rep — descente complète",top:1,
-    ts:"1",tr:"4",tw:"+42,5 kg",bs:"3",br:"6",bw:"+35 kg"},
-   {id:"s2e7",name:"Rowing poulie coudes ouverts",cue:"Coudes écartés ~45°, prise large — trapèzes moyens/rhomboïdes, plan horizontal",sets:"3",reps:"10",w:""},
-   {id:"s2e3",name:"Pullover poulie",cue:"Pause 1 s bras hauts, en position étirée",sets:"2",reps:"12",w:"≈ 25 kg"},
-   {id:"s2e4",name:"Face pull",cue:"Coudes hauts, tire vers le front",sets:"3",reps:"15",w:""},
-   {id:"s2e5",name:"Curl incliné haltères",cue:"Banc 45–55°, coudes derrière le buste, pause en bas",sets:"3",reps:"10",w:""},
-   {id:"s2e6",name:"Curl Bayesian poulie",cue:"Dos à la poulie basse, bras en extension derrière toi",sets:"3",reps:"12",w:""},
+   {id:"v3s2e1",name:"Zercher squat",cue:"Barre au creux des coudes, serviette · buste droit · 3 min de repos",sets:"3",reps:"5",w:"60 kg"},
+   {id:"v3s2e2",name:"Pendulum squat",cue:"Amplitude max · monte les pieds si la cheville bloque",sets:"3",reps:"8",w:""},
+   {id:"v3s2e3",name:"Leg curl assis",cue:"Hanche fléchie = ischios étirés",sets:"4",reps:"10",w:"77,5 kg"},
+   {id:"v3s2e4",name:"Élévations latérales haltères",cue:"Strictes, sans élan",sets:"4",reps:"12",w:"8 kg"},
+   {id:"v3s2e5",name:"Oiseau pec deck inversé",cue:"Deltoïde postérieur, contrôle",sets:"2",reps:"15",w:""},
+   {id:"v3s2e6",name:"Relevés de jambes suspendu",cue:"Enroule le bassin, contrôle la descente",sets:"3",reps:"12",w:"PDC"},
   ]},
- {n:"3",day:"J4",tag:"Séance 3 · J4",title:"JAMBES",acc:"#34D399",
-  sub:"Jambes complètes · Deltoïde latéral · Abdos",series:"19 séries",dur:"≈ 1h10",
+ {n:"3",day:"J4",tag:"Séance 3 · J4",title:"PUSH VOLUME",acc:"#FFB224",
+  sub:"Haut de pecs · Épaules · Triceps · Abdos",series:"19 séries",dur:"≈ 1h30",
   exos:[
-   {id:"s3e2",name:"Soulevé de terre roumain",cue:"En premier, frais — étirement contrôlé, barre collée aux jambes · sangles conseillées",sets:"3",reps:"8",w:"110 kg"},
-   {id:"s3e8",name:"Sled push",cue:"4 longueurs lestées (~15–20 m), pousse fort · récup 2 min — zéro excentrique, zéro coût nerveux",sets:"4",reps:"1",w:"charge lourde"},
-   {id:"s6e5",name:"Leg extension",cue:"Descendu de S6 · dossier incliné en arrière si réglable",sets:"3",reps:"12",w:"≈ 105 kg"},
-   {id:"s3e4",name:"Leg curl assis",cue:"Hanche fléchie = ischios plus étirés — prioritaire",sets:"3",reps:"12",w:"87,5 kg"},
-   {id:"s3e6",name:"Élévations latérales haltères",cue:"Strictes, sans élan, amplitude complète — 2ᵉ dose du cycle",sets:"3",reps:"12",w:"≈ 10 kg"},
-   {id:"s3e7",name:"Relevés de jambes suspendu",cue:"Enroule le bassin, contrôle la descente",sets:"3",reps:"12",w:"PDC"},
+   {id:"v3s3e1",name:"Développé militaire",cue:"Série lourde · debout, trajectoire proche du visage",sets:"3",reps:"6",w:"47,5 kg"},
+   {id:"v3s3e2",name:"Développé incliné barre",cue:"Axe claviculaire, descente contrôlée",sets:"3",reps:"8",w:"50 kg"},
+   {id:"v3s3e3",name:"Écarté poulie bas → haut",cue:"Pause 1 s bras ouverts",sets:"3",reps:"12",w:"≈ 8 kg"},
+   {id:"v3s3e4",name:"Élévations latérales machine",cue:"Exécution stricte",sets:"3",reps:"12",w:"25 kg"},
+   {id:"v3s3e5",name:"Extension triceps unilatérale poulie",cue:"Coude fixe, extension complète",sets:"4",reps:"10",w:"10 kg"},
+   {id:"v3s3e6",name:"Crunch poulie",cue:"Enroule le dos, ne tire pas avec les bras",sets:"3",reps:"12",w:"25 kg"},
   ]},
- {n:"4",day:"J5",tag:"Séance 4 · J5",title:"UPPER",acc:"#A78BFA",
-  sub:"Pecs · Dos antagonistes · Biceps",series:"18 séries",dur:"≈ 1h30",
+ {n:"4",day:"J5",tag:"Séance 4 · J5",title:"PULL VOLUME",acc:"#4D9FFF",
+  sub:"Grand dorsal · Haut du dos · Biceps · Deltoïdes",series:"20 séries",dur:"≈ 1h30",
   exos:[
-   {id:"s4e1",name:"Dips lestés",cue:"Amplitude complète en bas, buste légèrement penché",top:1,
-    ts:"1",tr:"4",tw:"+85 kg",bs:"2",br:"8",bw:"+62 kg"},
-   {id:"s4e2",name:"Écarté poulie debout — mi-hauteur",cue:"Angle différent du bas → haut de S1 · pause 1 s en étirement",sets:"3",reps:"10",w:"10 kg"},
-   {id:"s4e3",name:"Rowing Hammer prise neutre",cue:"Laisse l'omoplate avancer en bas de rep",sets:"3",reps:"10",w:"45 kg"},
-   {id:"s4e4",name:"Tirage vertical prise neutre serrée",cue:"Coudes au corps — cible le grand dorsal",sets:"3",reps:"10",w:""},
-   {id:"s4e5",name:"Curl pupitre",cue:"Descente complète, sans reposer en bas",sets:"3",reps:"10",w:"36,25 kg"},
-   {id:"s4e6",name:"Crunch à la poulie",cue:"Enroule le dos, ne tire pas avec les bras",sets:"3",reps:"12",w:"28 kg"},
+   {id:"v3s4e1",name:"Tirage vertical prise neutre serrée",cue:"Coudes au corps — grand dorsal",sets:"3",reps:"10",w:""},
+   {id:"v3s4e2",name:"Tirage horizontal poulie",cue:"La prise repérée · étirement loin devant",sets:"3",reps:"10",w:""},
+   {id:"v3s4e3",name:"Curl incliné haltères",cue:"Banc 45–55°, coudes derrière le buste",sets:"3",reps:"10",w:""},
+   {id:"v3s4e4",name:"Curl marteau",cue:"Brachial + long supinateur",sets:"3",reps:"10",w:"14 kg / main"},
+   {id:"v3s4e5",name:"Face pull",cue:"Coudes hauts, tire vers le front",sets:"4",reps:"15",w:""},
+   {id:"v3s4e6",name:"Élévations latérales poulie",cue:"Tension constante, sans élan",sets:"4",reps:"15",w:""},
   ]},
- {n:"5",day:"J7",tag:"Séance 5 · J7",title:"ÉPAULES",acc:"#FFB224",
-  sub:"Deltoïdes · Haut de pecs · Bras",series:"17 séries",dur:"≈ 1h20",
+ {n:"5",day:"J7",tag:"Séance 5 · J7",title:"JAMBES VOLUME",acc:"#A78BFA",
+  sub:"Ischios · Quadriceps · Lombaires · Deltoïdes",series:"18 séries",dur:"≈ 1h30",
   exos:[
-   {id:"s5e1",name:"Développé militaire",cue:"Debout, trajectoire proche du visage",sets:"3",reps:"7",w:"53 kg"},
-   {id:"s5e2",name:"Développé incliné barre",cue:"3ᵉ angle du cycle sur l'axe claviculaire",sets:"3",reps:"8",w:"57,5 kg"},
-   {id:"s5e3",name:"Pec deck",cue:"Pause en position étirée · à sauter si manque de temps",sets:"2",reps:"12",w:"",fus:1},
-   {id:"s5e4",name:"Élévations latérales machine",cue:"3ᵉ dose du cycle, exécution stricte",sets:"4",reps:"12",w:"30 kg"},
-   {id:"s5e5",name:"Oiseau à la poulie",cue:"Plan transverse, coude presque tendu",sets:"2",reps:"15",w:"≈ 5 kg"},
-   {id:"s5e6",name:"Extension triceps poulie",cue:"Un point fort s'entretient — 3 séries",sets:"3",reps:"10",w:"≈ 27,5 kg"},
+   {id:"v3s5e1",name:"Soulevé de terre roumain",cue:"Série lourde · sangles · barre collée aux jambes",sets:"3",reps:"6",w:"100 kg"},
+   {id:"v3s5e2",name:"Leg curl allongé",cue:"Hanche étendue, contrôle",sets:"3",reps:"12",w:"25 kg"},
+   {id:"v3s5e3",name:"Presse à cuisses",cue:"Amplitude max · option : sled push 3 longueurs à la place",sets:"3",reps:"10",w:""},
+   {id:"v3s5e4",name:"Leg extension",cue:"Dossier incliné en arrière si réglable",sets:"3",reps:"12",w:"92,5 kg"},
+   {id:"v3s5e5",name:"Extension lombaires",cue:"Contrôle total, sans à-coups",sets:"2",reps:"12",w:"20 kg"},
+   {id:"v3s5e6",name:"Élévations latérales machine",cue:"Exécution stricte",sets:"4",reps:"12",w:"25 kg"},
   ]},
- {n:"6",day:"J8",tag:"Séance 6 · J8",title:"DOS · JAMBES",acc:"#2DD4BF",
-  sub:"Épaisseur dorsale · Delt. postérieur · Quadris · Ischios",series:"21 séries",dur:"≈ 1h35",
+ {n:"6",day:"J8",tag:"Séance 6 · J8",title:"DIPS & MIX",acc:"#2DD4BF",
+  sub:"Pecs · Dos · Biceps · Triceps",series:"18 séries",dur:"≈ 1h30",
   exos:[
-   {id:"s6e1",name:"Rowing barre",cue:"Buste incliné, tire vers le nombril",sets:"3",reps:"8",w:"70 kg"},
-   {id:"s6e2",name:"Tirage horizontal unilatéral poulie",cue:"Coude près du corps, laisse étirer loin devant",sets:"3",reps:"10",w:"40 kg"},
-   {id:"s6e3",name:"Oiseau pec deck inversé",cue:"3ᵉ dose de deltoïde postérieur du cycle",sets:"2",reps:"15",w:""},
-   {id:"s6e4",name:"Élévations latérales poulie",cue:"4ᵉ dose — léger, en pump · à sauter si manque de temps",sets:"2",reps:"15",w:"",fus:1},
-   {id:"s3e3",name:"Hack squat",cue:"Profondeur max, buste calé · si les séries manquent de jus ici, monte-le en 2ᵉ position",sets:"3",reps:"8",w:""},
-   {id:"s6e6",name:"Leg curl allongé",cue:"Variante de S3, hanche étendue",sets:"3",reps:"12",w:"≈ 27,5 kg"},
-   {id:"s6e7",name:"Extension lombaires",cue:"Contrôle total, sans à-coups · à sauter si manque de temps",sets:"2",reps:"12",w:"25 kg",fus:1},
-   {id:"s6e8",name:"Curl marteau",cue:"Brachial + long supinateur",sets:"3",reps:"10",w:"16 kg / main"},
+   {id:"v3s6e1",name:"Dips lestés",cue:"Série lourde · amplitude complète · 3 min de repos",sets:"3",reps:"6",w:"+55 kg"},
+   {id:"v3s6e2",name:"Pec deck",cue:"Pause en position étirée",sets:"3",reps:"12",w:""},
+   {id:"v3s6e3",name:"Tractions pronation lestées",cue:"Descente complète, bras tendus",sets:"3",reps:"8",w:"+17,5 kg"},
+   {id:"v3s6e4",name:"Rowing poitrine appuyée (machine)",cue:"Torse calé — lombaires au repos après le RDL",sets:"3",reps:"10",w:""},
+   {id:"v3s6e5",name:"Curl Bayesian poulie",cue:"Dos à la poulie, bras derrière le corps",sets:"3",reps:"12",w:""},
+   {id:"v3s6e6",name:"Extension triceps poulie barre",cue:"Coudes fixes",sets:"3",reps:"10",w:"25 kg"},
   ]},
 ];
 
@@ -354,7 +351,7 @@ function sessionHTML(s,i){
     </div>
     ${cycleHTML(s.day)}
     <div class="chips"><span class="chip acc">${esc(s.series)}</span><span class="chip">${esc(s.dur)}</span><span class="chip">Échauffement 15 min</span></div>
-    ${i===0?`<div class="hint">Touche n'importe quelle valeur pour la modifier — <b>séries, reps, charges</b>. Tout est enregistré automatiquement sur ton téléphone. La coche à droite marque l'exercice comme fait pendant la séance.</div>`:``}
+    ${i===0?`<div class="hint">Touche n'importe quelle valeur pour la modifier — <b>séries, reps, charges</b>. Charges de reprise (≈ −10-15 %) — ajuste-les dès la 1ʳᵉ séance. Tout est enregistré automatiquement sur ton téléphone. La coche à droite marque l'exercice comme fait pendant la séance.</div>`:``}
     <div class="rule"></div>
     ${s.exos.map(exoHTML).join("")}
     <div class="notelab">Notes de séance ${s.n}</div>
@@ -451,10 +448,10 @@ sheet.addEventListener("click",e=>{
     openSheet(`
       <div class="shtitle">Rappels d'exécution</div>
       <div class="info-block">
-        <span class="k">Intensité</span><br><b>RIR 2</b> sur le 1ᵉʳ exercice de chaque groupe · <b>RIR 0–1</b> sur les isolations · top set <b>RPE 8</b> · excentrique <b>2–3 s</b> partout, pause 1 s en position étirée sur écartés, pullovers, curls, RDL, dips.
+        <span class="k">Intensité</span><br><b>RIR 2</b> sur le 1ᵉʳ exercice de chaque groupe · <b>RIR 0–1</b> sur les isolations · séries lourdes à <b>~2 reps en réserve</b> · excentrique <b>2–3 s</b> partout, pause 1 s en position étirée sur écartés, pullovers, curls, RDL, dips.
         <span class="k">Progression (reps fixes)</span><br>Toutes les séries validées à la cible avec 1–2 reps en réserve → <b>+2,5 kg</b> (+1 kg isolations) à la séance suivante. Raté sur la dernière série → même charge, on retente.
-        <span class="k">Top sets</span><br>Quand les reps sortent à RPE 8 ou moins → <b>+2,5 kg</b> au cycle suivant.
-        <span class="k">Repos</span><br><b>2–3 min</b> composés · <b>1,5–2 min</b> isolations · <b>3 min</b> après un top set.
+        <span class="k">Reprise</span><br>2 premiers cycles : charges réduites, <b>RIR 2-3</b>. Ensuite progression normale.
+        <span class="k">Repos</span><br><b>2–3 min</b> composés · <b>1,5–2 min</b> isolations · <b>3 min</b> sur les séries lourdes.
         <span class="k">Surplus</span><br>+5–10 % · vise <b>+0,25 à 0,5 kg/mois</b> sur la balance · <b>1,7–2 g/kg</b> de protéines · deload toutes les 6–8 semaines.
       </div>
       <button class="close" data-a="close">Fermer</button>
